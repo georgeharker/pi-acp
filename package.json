@@ -52,7 +52,7 @@
     "build": "tsup",
     "start": "node dist/index.js",
     "format": "prettier . --write",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit",
     "lint": "eslint .",
     "test": "node --import tsx --test test/**/*.test.ts",
     "smoke": "node scripts/smoke-acp.mjs",
@@ -66,6 +66,7 @@
   "devDependencies": {
     "@eslint/js": "^9.17.0",
     "@types/node": "^22.0.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^9.17.0",
     "globals": "^15.14.0",
     "prettier": "^3.8.3",
