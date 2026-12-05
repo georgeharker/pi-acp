@@ -57,6 +57,9 @@
     "test": "node --import tsx --test test/**/*.test.ts",
     "smoke": "node scripts/smoke-acp.mjs",
     "prepare": "node -e \"try{require.resolve('tsup')}catch(e){process.exit(0)};require('child_process').execSync('npm run build',{stdio:'inherit'})\"",
+    "release:patch": "scripts/release.sh patch",
+    "release:minor": "scripts/release.sh minor",
+    "release:major": "scripts/release.sh major",
     "prepublishOnly": "npm run test && npm run build"
   },
   "dependencies": {
