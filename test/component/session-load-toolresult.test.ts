@@ -28,6 +28,7 @@ function fakeBashSpawn() {
         }
       ]
     }),
+    getAvailableThinkingLevels: async () => ['medium'],
     getAvailableModels: async () => ({ models: [] }),
     getState: async () => ({ thinkingLevel: 'medium' })
   } as any

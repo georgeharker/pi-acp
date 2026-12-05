@@ -19,6 +19,8 @@ class FakeSessions {
     return this.session
   }
 
+  close(_sessionId: string) {}
+
   get(sessionId: string) {
     if (sessionId !== this.session.sessionId) {
       throw new Error(`Unknown sessionId: ${sessionId}`)
@@ -36,6 +38,9 @@ function makeSession(cwd: string) {
     proc: {
       async getAvailableModels() {
         return { models: [{ provider: 'test', id: 'alpha', name: 'Alpha' }] }
+      },
+      async getAvailableThinkingLevels() {
+        return ['medium']
       },
       async getState() {
         return { thinkingLevel: 'medium', model: null }
